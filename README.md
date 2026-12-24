@@ -12,6 +12,14 @@ Go 侧用 gomobile 可绑定的导出包封装 `client.Service`，iOS 侧是 Swi
 > iOS arm64/amd64 并跑通 Go 侧端到端测试。**`gomobile bind`、Xcode 编译与真机/模拟器运行
 > 必须在 macOS 上完成**，本次环境是 Windows，未验证。
 
+## 截图
+
+iPhone 真机运行效果（iPhone 17 Pro Max，iOS 27.3.1）：
+
+| 服务器与规则配置 | 控制、状态与日志 |
+| --- | --- |
+| <img src="docs/screenshots/config.png" width="300" alt="服务器与规则配置"> | <img src="docs/screenshots/control.png" width="300" alt="控制、状态与日志"> |
+
 ---
 
 ## 1. 仓库调研
