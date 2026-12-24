@@ -34,7 +34,8 @@ jobs:
 
       - name: Install gomobile / gobind
         run: |
-          go install golang.org/x/mobile/cmd/gomobile golang.org/x/mobile/cmd/gobind
+          go install golang.org/x/mobile/cmd/gomobile@v0.0.0-20261210021432-8278c22f72ca
+          go install golang.org/x/mobile/cmd/gobind@v0.0.0-20261210021432-8278c22f72ca
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Build FrpCore.xcframework (gomobile)
