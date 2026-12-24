@@ -39,6 +39,23 @@ iPhone 真机运行效果（iPhone 17 Pro Max，iOS 27.3.1）：
 - `FrpCore.xcframework`：gomobile 生成的 Go 框架
 - `FrpMobile.app`：模拟器版 App（解压后用 `xcrun simctl install` 安装到模拟器）
 
+### 发布到 Releases
+
+推送 `v*` 格式的 tag 时，workflow 会自动创建 GitHub Release 并附上以下下载文件（也可在 Actions 页面
+手动运行 workflow_dispatch 并填写 `release_tag`）：
+
+- `FrpMobile-unsigned.ipa`
+- `FrpCore.xcframework.zip`
+- `FrpMobile-simulator.zip`
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+> GitHub Packages 只支持容器/ npm / Maven 等包格式，不适配 IPA / XCFramework，因此 iOS 构建产物放在
+> **Releases** 里；未签名的 IPA 仍需自签或 Apple 开发者签名后才能装到真机。
+
 > 说明：未签名 IPA 无法直接装到未越狱的 iPhone，需要 Apple 签名；如果以后有付费开发者账号，
 > 可以在 repository secrets 里配置证书和描述文件，在 workflow 里加一步签名 / TestFlight 上传。
 
