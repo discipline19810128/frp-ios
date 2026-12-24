@@ -25,7 +25,7 @@ iPhone 真机运行效果（iPhone 17 Pro Max，iOS 27.3.1）：
 ## GitHub Actions 自动构建
 
 推送到 `main`、提交 tag（`v*`）、提交 PR 或在 Actions 页面手动触发（workflow_dispatch）时，
-`.github/workflows/ios-build.yml` 会在 GitHub 托管的 `macos-15` runner 上自动执行：
+`.github/workflows/ios-build.yml` 会在 GitHub 托管的 `macos-latest` runner 上自动执行：
 
 1. 检出本仓库，并把 `fatedier/frp` `v0.72.1` 检出到同级 `../frp`（满足 `go.mod` 的 `replace`）
 2. 安装 Go 1.27.5 + gomobile，运行 `gomobile bind -target=ios` 生成 `FrpCore.xcframework`（设备 arm64 + 模拟器）
