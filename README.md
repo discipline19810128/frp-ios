@@ -1,8 +1,20 @@
-# frp iOS 客户端（调研 + 可落地骨架）
+# frp iOS 客户端
 
 [![iOS Build](https://github.com/discipline19810128/frp-ios/actions/workflows/ios-build.yml/badge.svg)](https://github.com/discipline19810128/frp-ios/actions/workflows/ios-build.yml)
 
-本目录包含一个基于 frpc 核心（`github.com/fatedier/frp/client`）的 iPhone 客户端骨架：
+## 背景与动机
+
+本项目是基于 [fatedier/frp v0.72.1](https://github.com/fatedier/frp/releases/tag/v0.72.1) 的 iOS 扩展：
+复用其 frpc 客户端核心（`github.com/fatedier/frp/client`），为 iPhone 提供原版没有的客户端。
+
+frp 官方提供了 Windows、Linux、macOS 等平台的客户端，但一直没有 iOS（iPhone）客户端。日常使用中，
+我需要在 iPhone 上也能使用 frpc 的功能（如通过 frps 访问内网服务、端口转发、stcp/sudp/xtcp 等），
+因此基于 v0.72.1 的客户端核心做了这个项目：用 gomobile 把 frpc 核心封装成 XCFramework，再配合
+SwiftUI 界面，让 iPhone 也可以直接运行 frpc。
+
+## 项目简介
+
+本仓库包含基于 frpc 核心（`github.com/fatedier/frp/client`）的 iPhone 客户端：
 Go 侧用 gomobile 可绑定的导出包封装 `client.Service`，iOS 侧是 SwiftUI 源码 + 可直接打开的 Xcode 工程。
 
 > **独立仓库说明**：本仓库从 frp 仓库的 `ios/` 目录拆出，文件位于仓库根目录。构建 Go module 前请把
@@ -10,9 +22,8 @@ Go 侧用 gomobile 可绑定的导出包封装 `client.Service`，iOS 侧是 Swi
 > 下文路径按仓库根目录（即原 `ios/` 目录）理解。
 
 > 结论先行：**前台形态可行**。frpc 核心是纯 Go（无 cgo）、可直接用 `gomobile bind -target=ios`
-> 打成静态 XCFramework，在 App 内复用真实的 frpc 登录/代理/访问者逻辑；本机已交叉编译通过
-> iOS arm64/amd64 并跑通 Go 侧端到端测试。**`gomobile bind`、Xcode 编译与真机/模拟器运行
-> 必须在 macOS 上完成**，本次环境是 Windows，未验证。
+> 打成静态 XCFramework，在 App 内复用真实的 frpc 登录/代理/访问者逻辑；已完成 Go 侧交叉编译与
+> 端到端测试，并在 macOS + Xcode 上完成 `gomobile bind`、Xcode 编译及模拟器 / iPhone 真机运行验证。
 
 ## 截图
 
