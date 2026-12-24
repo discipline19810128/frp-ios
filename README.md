@@ -1,5 +1,7 @@
 # frp iOS 客户端（调研 + 可落地骨架）
 
+[![iOS Build](https://github.com/discipline19810128/frp-ios/actions/workflows/ios-build.yml/badge.svg)](https://github.com/discipline19810128/frp-ios/actions/workflows/ios-build.yml)
+
 本目录包含一个基于 frpc 核心（`github.com/fatedier/frp/client`）的 iPhone 客户端骨架：
 Go 侧用 gomobile 可绑定的导出包封装 `client.Service`，iOS 侧是 SwiftUI 源码 + 可直接打开的 Xcode 工程。
 
@@ -19,6 +21,26 @@ iPhone 真机运行效果（iPhone 17 Pro Max，iOS 27.3.1）：
 | 服务器与规则配置 | 控制、状态与日志 |
 | --- | --- |
 | <img src="docs/screenshots/config.png" width="300" alt="服务器与规则配置"> | <img src="docs/screenshots/control.png" width="300" alt="控制、状态与日志"> |
+
+## GitHub Actions 自动构建
+
+推送到 `main`、提交 tag（`v*`）、提交 PR 或在 Actions 页面手动触发（workflow_dispatch）时，
+`.github/workflows/ios-build.yml` 会在 GitHub 托管的 `macos-15` runner 上自动执行：
+
+1. 检出本仓库，并把 `fatedier/frp` `v0.72.1` 检出到同级 `../frp`（满足 `go.mod` 的 `replace`）
+2. 安装 Go 1.27.5 + gomobile，运行 `gomobile bind -target=ios` 生成 `FrpCore.xcframework`（设备 arm64 + 模拟器）
+3. `go vet ./... && go test -count=1 ./...`
+4. `xcodebuild` 编译真机版 `FrpMobile.app`（未签名）并打包成 `FrpMobile-unsigned.ipa`
+5. `xcodebuild` 编译模拟器版 `FrpMobile.app`
+
+构建完成后在 Actions run 页面下载 artifact **`FrpMobile-build`**，包含：
+
+- `FrpMobile-unsigned.ipa`：未签名真机 IPA，用 Sideloadly 等工具自签后安装（免费 Apple ID 7 天有效）
+- `FrpCore.xcframework`：gomobile 生成的 Go 框架
+- `FrpMobile.app`：模拟器版 App（解压后用 `xcrun simctl install` 安装到模拟器）
+
+> 说明：未签名 IPA 无法直接装到未越狱的 iPhone，需要 Apple 签名；如果以后有付费开发者账号，
+> 可以在 repository secrets 里配置证书和描述文件，在 workflow 里加一步签名 / TestFlight 上传。
 
 ---
 
