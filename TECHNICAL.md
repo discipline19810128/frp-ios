@@ -1,7 +1,7 @@
 # frp-ios 技术文档（维护者 / AI 助手用）
 
 > 面向维护者和 AI 助手的技术细节：架构、Go 绑定层、构建流程、已验证项与风险。
-> 面向使用者的安装与真机示例见 [README.md](README.md)。
+> 面向使用者的使用说明（安装、真机示例、已知限制）见 [README.md](README.md)（英文，默认）和 [README.zh-CN.md](README.zh-CN.md)（中文）。
 
 ## 项目架构
 
@@ -231,7 +231,8 @@ frpc 的实际启动链路非常薄，核心 API 可以直接复用：
 ```
 frp-ios/
 ├── .gitignore
-├── README.md                              # 使用者文档：安装步骤 + 真机示例
+├── README.md                              # 使用者文档（英文，默认）：安装步骤 + 真机示例 + 已知限制
+├── README.zh-CN.md                        # 使用者文档（中文）
 ├── TECHNICAL.md                           # 本文件（技术文档：架构 + 构建 + 风险）
 ├── go.mod / go.sum                        # 嵌套 module（不污染根 go.mod）
 ├── docs/screenshots/                      # README 使用的真机截图
