@@ -33,6 +33,12 @@ iPhone 真机运行效果（iPhone 17 Pro Max，iOS 27.3.1）：
 | --- | --- |
 | <img src="docs/screenshots/config.png" width="300" alt="服务器与规则配置"> | <img src="docs/screenshots/control.png" width="300" alt="控制、状态与日志"> |
 
+真实使用：在 iPhone 上用 STCP 访问者接入 Windows 桌面主机。
+
+| STCP 访问者配置 | 编辑主机 | 正在连接 | 已连接（直连 · LAN） |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/usage-visitor-stcp.png" width="200" alt="STCP 访问者配置"> | <img src="docs/screenshots/usage-host-edit.png" width="200" alt="编辑主机"> | <img src="docs/screenshots/usage-host-connecting.png" width="200" alt="正在连接"> | <img src="docs/screenshots/usage-host-connected.png" width="200" alt="已连接（直连 · LAN）"> |
+
 ## GitHub Actions 自动构建
 
 推送到 `main`、提交 tag（`v*`）、提交 PR 或在 Actions 页面手动触发（workflow_dispatch）时，
